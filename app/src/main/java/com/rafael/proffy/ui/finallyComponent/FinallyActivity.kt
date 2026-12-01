@@ -2,28 +2,28 @@ package com.rafael.proffy.ui.finallyComponent
 
 import android.content.Intent
 import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityFinallyBinding
 import com.rafael.proffy.ui.login.LoginActivity
 
 class FinallyActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityFinallyBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         binding = ActivityFinallyBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        val view = binding.root
 
-        binding.buttonBackToLogin.setOnClickListener {
-            val intent = Intent(this, LoginActivity::class.java)
-
-            intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
-
-            startActivity(intent)
-            finish()
+        enableEdgeToEdge()
+        setContentView(view)
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
         }
 
         val buttonGoToLogin = binding.buttonGoToLogin
@@ -34,9 +34,10 @@ class FinallyActivity : AppCompatActivity() {
         val subtitle = intent.getStringExtra("textViewSubtitleFinally")
         val titleButton = intent.getStringExtra("titleButton")
 
-        textViewTitle.text = title
-        textViewSubtitle.text = subtitle
-        buttonGoToLogin.text = titleButton
+        // Só troca o texto se ele foi enviado; assim a tela de recuperação de senha mantém os textos do layout
+        title?.let { textViewTitle.text = it }
+        subtitle?.let { textViewSubtitle.text = it }
+        titleButton?.let { buttonGoToLogin.text = it }
 
         buttonGoToLogin.setOnClickListener {
             goToLogin()
@@ -45,6 +46,7 @@ class FinallyActivity : AppCompatActivity() {
 
     private fun goToLogin() {
         val intent = Intent(this, LoginActivity::class.java)
+        intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
         startActivity(intent)
         finish()
     }
