@@ -17,7 +17,14 @@ class HomeActivity : AppCompatActivity() {
         binding = ActivityHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.textViewUserName.text = "Milena Gomes Andrade"
+         val profile = UserProfile(
+            name = "Milena Gomes Andrade",
+            totalConnections = 285
+        )
+
+        binding.textViewUserName.text = profile.name
+        binding.textViewTotalConnections.text =
+            "Total de ${profile.totalConnections} conexões já realizadas"
 
         binding.cardStudy.setOnClickListener {
             startActivity(Intent(this, TeacherListActivity::class.java))
