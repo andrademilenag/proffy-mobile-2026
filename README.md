@@ -1,14 +1,20 @@
-#Proffy Mobile – Recuperação de Senha
+# Proffy Mobile – Recuperação de Senha
 
-Aluna: Milena Gomes Andrade  
-Curso: Sistemas de Informação  
-Turma: 6º período  
-Instituição: UEMG – Unidade Ituiutaba  
-Ano: 2026
+**Aluna:** Milena Gomes Andrade  
+**Curso:** Sistemas de Informação  
+**Turma:** 6º período  
+**Instituição:** UEMG – Unidade Ituiutaba  
+**Ano:** 2026
 
 ## Sobre o projeto
 
-Este projeto consiste na implementação de uma tela de recuperação de senha para o aplicativo Proffy, desenvolvido em Android Studio utilizando Kotlin e XML.
+Este projeto consiste na implementação de uma funcionalidade de recuperação de senha para o aplicativo Proffy, desenvolvido para Android utilizando Kotlin e XML. A proposta é permitir que o usuário acesse o fluxo de recuperação de senha a partir da tela de login, com validação do e-mail informado e navegação entre as telas.
+
+## Demonstração da navegação
+
+Abaixo, é possível visualizar o funcionamento do aplicativo e a navegação entre as telas, desde o acesso inicial até o fluxo de recuperação de senha.
+
+![Demonstração da navegação do Proffy Mobile](assets/login.gif)
 
 ## Funcionalidades implementadas
 
