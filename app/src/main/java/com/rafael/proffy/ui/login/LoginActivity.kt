@@ -3,6 +3,7 @@ package com.rafael.proffy.ui.login
 import android.content.Intent
 import android.os.Bundle
 import android.util.Patterns
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -16,6 +17,9 @@ import com.rafael.proffy.ui.home.HomeActivity
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
+
+    private val testEmail = "milena@proffy.com"
+    private val testPassword = "123456"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,9 +42,13 @@ class LoginActivity : AppCompatActivity() {
 
         binding.buttonLogin.setOnClickListener {
             if (validateFields()) {
-                val intent = Intent(this, HomeActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
+                if (isLoginCorrect()) {
+                    val intent = Intent(this, HomeActivity::class.java)
+                    intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(this, "E-mail ou senha incorretos", Toast.LENGTH_SHORT).show()
+                }
             }
         }
 
@@ -55,6 +63,13 @@ class LoginActivity : AppCompatActivity() {
     private fun handleRegister() {
         val intent = Intent(this, RegisterStepOneActivity::class.java)
         startActivity(intent)
+    }
+
+    private fun isLoginCorrect(): Boolean {
+        val email = binding.textInputEditEmail.text.toString().trim()
+        val password = binding.textInputEditPassword.text.toString()
+
+        return email == testEmail && password == testPassword
     }
 
     private fun validateFields(): Boolean {
