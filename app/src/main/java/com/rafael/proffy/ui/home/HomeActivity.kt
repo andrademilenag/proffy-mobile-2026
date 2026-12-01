@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.rafael.proffy.databinding.ActivityHomeBinding
 import android.content.Intent
+import android.widget.Toast
 import com.rafael.proffy.ui.teacherList.TeacherListActivity
 import com.rafael.proffy.ui.login.LoginActivity
 
@@ -20,6 +21,10 @@ class HomeActivity : AppCompatActivity() {
 
         binding.cardStudy.setOnClickListener {
             startActivity(Intent(this, TeacherListActivity::class.java))
+        }
+
+        binding.cardTeach.setOnClickListener {
+            Toast.makeText(this, "Tela de dar aulas em construção", Toast.LENGTH_SHORT).show()
         }
 
         binding.buttonLogout.setOnClickListener {
