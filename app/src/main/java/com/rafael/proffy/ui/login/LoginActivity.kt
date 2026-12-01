@@ -11,6 +11,7 @@ import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityLoginBinding
 import com.rafael.proffy.ui.register.RegisterStepOneActivity
 import com.rafael.proffy.ui.forgot.ForgotPasswordActivity
+import com.rafael.proffy.ui.home.HomeActivity
 
 class LoginActivity : AppCompatActivity() {
 
@@ -35,6 +36,12 @@ class LoginActivity : AppCompatActivity() {
             handleRegister()
         }
 
+
+        binding.buttonLogin.setOnClickListener {
+            val intent = Intent(this, HomeActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+        }
 
     val buttonForgot = binding.buttonForgot
 
