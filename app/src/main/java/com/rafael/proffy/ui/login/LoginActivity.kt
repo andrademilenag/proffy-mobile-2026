@@ -1,6 +1,5 @@
 package com.rafael.proffy.ui.login
 
-
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -36,23 +35,47 @@ class LoginActivity : AppCompatActivity() {
             handleRegister()
         }
 
-
         binding.buttonLogin.setOnClickListener {
-            val intent = Intent(this, HomeActivity::class.java)
-            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-            startActivity(intent)
+            if (validateFields()) {
+                val intent = Intent(this, HomeActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+            }
         }
 
-    val buttonForgot = binding.buttonForgot
+        val buttonForgot = binding.buttonForgot
 
-    buttonForgot.setOnClickListener {
-        val intent = Intent(this, ForgotPasswordActivity::class.java)
-        startActivity(intent)
+        buttonForgot.setOnClickListener {
+            val intent = Intent(this, ForgotPasswordActivity::class.java)
+            startActivity(intent)
+        }
     }
-}
 
     private fun handleRegister() {
         val intent = Intent(this, RegisterStepOneActivity::class.java)
         startActivity(intent)
+    }
+
+    private fun validateFields(): Boolean {
+        val email = binding.textInputEditEmail.text.toString().trim()
+        val password = binding.textInputEditPassword.text.toString()
+
+        var isValid = true
+
+        if (email.isEmpty()) {
+            binding.textInputLayoutEmail.error = "Informe o e-mail"
+            isValid = false
+        } else {
+            binding.textInputLayoutEmail.error = null
+        }
+
+        if (password.isEmpty()) {
+            binding.textInputLayoutPassword.error = "Informe a senha"
+            isValid = false
+        } else {
+            binding.textInputLayoutPassword.error = null
+        }
+
+        return isValid
     }
 }
